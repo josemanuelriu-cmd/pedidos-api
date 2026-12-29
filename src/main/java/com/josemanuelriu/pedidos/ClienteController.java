@@ -1,15 +1,17 @@
 package com.josemanuelriu.pedidos;
 
 import java.util.List;
-
 import org.springframework.web.bind.annotation.RestController;
+import jakarta.validation.Valid;
+
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.ResponseStatus;
-
+import org.springframework.web.bind.annotation.PutMapping;
 
 
 @RestController
@@ -31,9 +33,17 @@ public class ClienteController {
     }
     @PostMapping("/clientes")
     @ResponseStatus(HttpStatus.CREATED)
-    public Cliente crear(@RequestBody Cliente datos) {
+    public Cliente crear(@Valid @RequestBody Cliente datos) {
         return clienteService.crear(datos);
     }
-    
-    
+    @PutMapping("/clientes/{id}")
+    public Cliente modificar(@PathVariable Long id, @Valid @RequestBody Cliente datos) {
+        return clienteService.modificar(id, datos);
+    }
+    @DeleteMapping("/clientes/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void borrar(@PathVariable Long id) {
+        clienteService.borrar(id);
+    }
+
 }

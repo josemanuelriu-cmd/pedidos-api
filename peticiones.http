@@ -1,0 +1,24 @@
+### Listar
+GET http://localhost:8080/clientes
+
+### Crear
+POST http://localhost:8080/clientes
+Content-Type: application/json
+
+{"nombre":"Pedro Ruiz","email":"pedro@example.com","telefono":"600000004"}
+
+### Actualizar
+PUT http://localhost:8080/clientes/3
+Content-Type: application/json
+
+{"nombre":"Marta Gil","email":"marta@example.com","telefono":"600000005"}
+
+### Actualizar
+PUT http://localhost:8080/clientes/3
+Content-Type: application/json
+
+{"nombre":"Marta Gil","email":"juan.perez@example.com","telefono":"600000005"}
+
+### Borrar
+DELETE http://localhost:8080/clientes/7
+Content-Type: application/json

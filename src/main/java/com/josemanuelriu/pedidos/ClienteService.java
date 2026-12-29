@@ -24,7 +24,24 @@ public class ClienteService {
     }
 
     public Cliente crear(Cliente datos) {
+        if (clienteRepository.existsByEmail(datos.getEmail())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya existe un cliente con el email " + datos.getEmail());
+        }
         Cliente nuevo = new Cliente(null, datos.getNombre(), datos.getEmail(), datos.getTelefono());
         return clienteRepository.save(nuevo);
+    }
+
+    public void borrar(Long id) {
+        Cliente cliente = ver(id); // Verifica si el cliente existe antes de borrarlo
+        clienteRepository.delete(cliente);
+    }
+
+    public Cliente modificar(Long id, Cliente datos) {
+        Cliente cliente= ver(id); // Verifica si el cliente existe antes de modificarlo
+       if (clienteRepository.existsByEmailAndIdNot(datos.getEmail(), id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya existe un cliente con el email " + datos.getEmail());
+        }
+        cliente.actualizar(datos.getNombre(), datos.getEmail(), datos.getTelefono());
+        return clienteRepository.save(cliente);
     }
 }
