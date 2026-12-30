@@ -1,6 +1,7 @@
-package com.josemanuelriu.pedidos;
+package com.josemanuelriu.pedidos.producto;
 
 import org.springframework.web.bind.annotation.RestController;
+
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.web.bind.annotation.DeleteMapping;

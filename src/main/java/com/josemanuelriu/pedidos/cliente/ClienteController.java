@@ -1,7 +1,8 @@
-package com.josemanuelriu.pedidos;
+package com.josemanuelriu.pedidos.cliente;
 
 import java.util.List;
 import org.springframework.web.bind.annotation.RestController;
+
 import jakarta.validation.Valid;
 
 import org.springframework.web.bind.annotation.DeleteMapping;

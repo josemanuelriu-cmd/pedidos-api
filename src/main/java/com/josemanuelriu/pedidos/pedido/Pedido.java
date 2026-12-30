@@ -1,10 +1,13 @@
-package com.josemanuelriu.pedidos;
+package com.josemanuelriu.pedidos.pedido;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.josemanuelriu.pedidos.cliente.Cliente;
+import com.josemanuelriu.pedidos.producto.Producto;
 
 @Entity
 @Table(name = "pedidos")

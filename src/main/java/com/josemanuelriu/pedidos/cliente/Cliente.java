@@ -1,4 +1,4 @@
-package com.josemanuelriu.pedidos;
+package com.josemanuelriu.pedidos.cliente;
 
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;

@@ -1,4 +1,4 @@
-package com.josemanuelriu.pedidos;
+package com.josemanuelriu.pedidos.producto;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 

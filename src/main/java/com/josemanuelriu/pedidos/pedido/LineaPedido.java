@@ -1,6 +1,8 @@
-package com.josemanuelriu.pedidos;
+package com.josemanuelriu.pedidos.pedido;
 
 import java.math.BigDecimal;
+
+import com.josemanuelriu.pedidos.producto.Producto;
 
 import jakarta.persistence.*;
 
@@ -48,6 +50,10 @@ public class LineaPedido {
 
     public BigDecimal getPrecioUnitario() {
         return precioUnitario;
+    }
+
+    public BigDecimal getSubtotal() {
+        return precioUnitario.multiply(BigDecimal.valueOf(cantidad));
     }
 
 }

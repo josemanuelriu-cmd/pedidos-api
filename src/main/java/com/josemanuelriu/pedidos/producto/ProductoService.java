@@ -1,4 +1,4 @@
-package com.josemanuelriu.pedidos;
+package com.josemanuelriu.pedidos.producto;
 
 import java.util.List;
 import org.springframework.stereotype.Service;
