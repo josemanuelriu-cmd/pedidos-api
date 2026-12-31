@@ -11,8 +11,8 @@
 	<groupId>com.josemanuelriu</groupId>
 	<artifactId>pedidos-api</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>pedidos-api</name>
+	<description>API REST de clientes, productos y pedidos con Spring Boot</description>
 	<url/>
 	<licenses>
 		<license/>
