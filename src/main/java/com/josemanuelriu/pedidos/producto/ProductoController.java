@@ -12,9 +12,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PutMapping;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
-
-
+@Tag(name = "Productos")
 @RestController
 public class ProductoController {
 
