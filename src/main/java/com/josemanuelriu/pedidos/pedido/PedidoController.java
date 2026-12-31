@@ -11,7 +11,9 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
+import io.swagger.v3.oas.annotations.tags.Tag;
 
+@Tag(name = "Pedidos")
 @RestController
 public class PedidoController {
     

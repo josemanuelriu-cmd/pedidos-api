@@ -24,6 +24,7 @@ Es un proyecto personal con el que aprendo Spring Boot viniendo de PHP y Laravel
 | Migraciones | Flyway |
 | Validación | Jakarta Validation |
 | Seguridad | Spring Security, JWT, BCrypt |
+| Documentación | OpenAPI y Swagger UI (springdoc) |
 | Tests | JUnit, Mockito, MockMvc |
 | Construcción | Maven (incluido con el proyecto) |
 
@@ -61,7 +62,7 @@ La API queda en `http://localhost:8080`. Al arrancar, Flyway crea las tablas y a
 
 ## Acceso
 
-Todas las rutas, menos `/login`, piden un token. Se consigue con el email y la contraseña:
+Todas las rutas de la API, menos `/login`, piden un token. Se consigue con el email y la contraseña:
 
 ```http
 POST /login
@@ -89,6 +90,18 @@ Authorization: Bearer eyJhbGciOi...
 | Crear pedidos | Sí | Sí |
 | Crear, modificar y borrar clientes y productos | Sí | No |
 | Crear usuarios | Sí | No |
+
+## Documentación interactiva
+
+Con la aplicación en marcha, abre `http://localhost:8080/swagger-ui.html`. Ahí están todas las rutas, con sus datos de entrada y de salida, y se pueden probar desde el navegador:
+
+1. En `POST /login`, pulsa **Try it out**, escribe el email y la contraseña y pulsa **Execute**.
+2. Copia el token de la respuesta, sin las comillas.
+3. Pulsa **Authorize**, pega el token y confirma.
+
+Desde ese momento, Swagger envía el token en todas las peticiones. La página se abre sin token. La descripción en formato OpenAPI está en `/v3/api-docs`.
+
+![Página de Swagger con las rutas de productos](docs/swagger.jpg)
 
 ## Rutas
 
@@ -184,5 +197,4 @@ Comprueban el cálculo del total, el control de stock, los códigos de respuesta
 
 ## Próximos pasos
 
-- [ ] Documentación de la API con OpenAPI (Swagger)
 - [ ] Docker
