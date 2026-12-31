@@ -84,3 +84,23 @@ Content-Type: application/json
 
 DELETE http://localhost:8080/productos/1
 Content-Type: application/json
+
+### ------------------
+
+### Crear cliente para borrar
+POST http://localhost:8080/clientes
+Content-Type: application/json
+
+{"nombre":"Cliente Temporal","email":"temporal@example.com","telefono":"600000009"}
+
+### Borrar ese cliente (pon su id)
+DELETE http://localhost:8080/clientes/8
+
+### Crear producto para borrar
+POST http://localhost:8080/productos
+Content-Type: application/json
+
+{"nombre":"Producto Temporal","precio":5.50,"stock":3}
+
+### Borrar ese producto (pon su id)
+DELETE http://localhost:8080/productos/4
