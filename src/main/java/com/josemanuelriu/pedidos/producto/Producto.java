@@ -60,4 +60,8 @@ public class Producto {
         this.precio = precio;
         this.stock = stock;
     }
+
+    public void descontarStock(Integer cantidad) {
+        this.stock = this.stock - cantidad;
+    }
 }

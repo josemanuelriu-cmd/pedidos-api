@@ -39,7 +39,11 @@ public class PedidoService {
 
         for (LineaPedidoRequest linea : datos.lineas()) {
             Producto producto = productoService.ver(linea.productoId());
+            if (producto.getStock() < linea.cantidad()) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT, "No hay suficiente stock para el producto " + producto.getNombre());
+            }                            
             pedido.anadirLinea(producto, linea.cantidad());
+            producto.descontarStock(linea.cantidad());            
         }
 
         return pedidoRepository.save(pedido);
