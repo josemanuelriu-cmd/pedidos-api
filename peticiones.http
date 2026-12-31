@@ -1,74 +1,124 @@
+### Login
+# @name login
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{"email":"{{$dotenv ADMIN_EMAIL}}","password":"{{$dotenv ADMIN_PASSWORD}}"}
+
+### Crear empleado
+POST http://localhost:8080/usuarios
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{"email":"empleado@example.com","password":"{{$dotenv EMPLEADO_PASSWORD}}","rol":"EMPLEADO"}
+
+### Login empleado
+# @name loginEmpleado
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{"email":"empleado@example.com","password":"{{$dotenv EMPLEADO_PASSWORD}}"}
+
+### Empleado: consultar clientes (200)
+GET http://localhost:8080/clientes
+Authorization: Bearer {{loginEmpleado.response.body.token}}
+
+### Empleado: borrar un cliente (403)
+DELETE http://localhost:8080/clientes/1
+Authorization: Bearer {{loginEmpleado.response.body.token}}
+
+### Empleado: crear un producto (403)
+POST http://localhost:8080/productos
+Authorization: Bearer {{loginEmpleado.response.body.token}}
+Content-Type: application/json
+
+{"nombre":"Producto prohibido","precio":1,"stock":1}
+
 ### Listar
 GET http://localhost:8080/clientes
+Authorization: Bearer {{login.response.body.token}}
 
 ### Crear
 POST http://localhost:8080/clientes
+Authorization: Bearer {{login.response.body.token}}
 Content-Type: application/json
 
 {"nombre":"Pedro Ruiz","email":"pedro@example.com","telefono":"600000004"}
 
 ### Actualizar
 PUT http://localhost:8080/clientes/3
+Authorization: Bearer {{login.response.body.token}}
 Content-Type: application/json
 
 {"nombre":"Marta Gil","email":"marta@example.com","telefono":"600000005"}
 
 ### Actualizar
 PUT http://localhost:8080/clientes/3
+Authorization: Bearer {{login.response.body.token}}
 Content-Type: application/json
 
 {"nombre":"Marta Gil","email":"juan.perez@example.com","telefono":"600000005"}
 
 ### Borrar
 DELETE http://localhost:8080/clientes/7
+Authorization: Bearer {{login.response.body.token}}
 Content-Type: application/json
 
 ### ------------------
 
 ### Listar
 GET http://localhost:8080/productos
+Authorization: Bearer {{login.response.body.token}}
 
 ### Crear
 POST http://localhost:8080/productos
+Authorization: Bearer {{login.response.body.token}}
 Content-Type: application/json
 
 {"nombre":"Producto 1","precio":10.99,"stock":100}
 
 ### Actualizar
 PUT http://localhost:8080/productos/1
+Authorization: Bearer {{login.response.body.token}}
 Content-Type: application/json
 
 {"nombre":"Producto 1","precio":10.99,"stock":100}
 
 ### Borrar
 DELETE http://localhost:8080/productos/1
+Authorization: Bearer {{login.response.body.token}}
 Content-Type: application/json
 
 ### ------------------
 
 ### Listar pedidos
 GET http://localhost:8080/pedidos
+Authorization: Bearer {{login.response.body.token}}
 
 ### Crear pedido
 POST http://localhost:8080/pedidos
+Authorization: Bearer {{login.response.body.token}}
 Content-Type: application/json
 
 {"clienteId":1,"lineas":[{"productoId":1,"cantidad":2},{"productoId":3,"cantidad":1}]}
 
 ### Cliente que no existe
 POST http://localhost:8080/pedidos
+Authorization: Bearer {{login.response.body.token}}
 Content-Type: application/json
 
 {"clienteId":999,"lineas":[{"productoId":1,"cantidad":2}]}
 
 ### Pedido sin lineas
 POST http://localhost:8080/pedidos
+Authorization: Bearer {{login.response.body.token}}
 Content-Type: application/json
 
 {"clienteId":1,"lineas":[]}
 
 ### Cantidad cero
 POST http://localhost:8080/pedidos
+Authorization: Bearer {{login.response.body.token}}
 Content-Type: application/json
 
 {"clienteId":1,"lineas":[{"productoId":1,"cantidad":0}]}
@@ -78,29 +128,35 @@ Content-Type: application/json
 ### borrar clientes
 
 DELETE http://localhost:8080/clientes/1
+Authorization: Bearer {{login.response.body.token}}
 Content-Type: application/json
 
 ### borrar productos
 
 DELETE http://localhost:8080/productos/1
+Authorization: Bearer {{login.response.body.token}}
 Content-Type: application/json
 
 ### ------------------
 
 ### Crear cliente para borrar
 POST http://localhost:8080/clientes
+Authorization: Bearer {{login.response.body.token}}
 Content-Type: application/json
 
 {"nombre":"Cliente Temporal","email":"temporal@example.com","telefono":"600000009"}
 
 ### Borrar ese cliente (pon su id)
 DELETE http://localhost:8080/clientes/8
+Authorization: Bearer {{login.response.body.token}}
 
 ### Crear producto para borrar
 POST http://localhost:8080/productos
+Authorization: Bearer {{login.response.body.token}}
 Content-Type: application/json
 
 {"nombre":"Producto Temporal","precio":5.50,"stock":3}
 
 ### Borrar ese producto (pon su id)
 DELETE http://localhost:8080/productos/4
+Authorization: Bearer {{login.response.body.token}}
