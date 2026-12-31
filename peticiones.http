@@ -5,6 +5,35 @@ Content-Type: application/json
 
 {"email":"{{$dotenv ADMIN_EMAIL}}","password":"{{$dotenv ADMIN_PASSWORD}}"}
 
+### Crear empleado
+POST http://localhost:8080/usuarios
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{"email":"empleado@example.com","password":"{{$dotenv EMPLEADO_PASSWORD}}","rol":"EMPLEADO"}
+
+### Login empleado
+# @name loginEmpleado
+POST http://localhost:8080/login
+Content-Type: application/json
+
+{"email":"empleado@example.com","password":"{{$dotenv EMPLEADO_PASSWORD}}"}
+
+### Empleado: consultar clientes (200)
+GET http://localhost:8080/clientes
+Authorization: Bearer {{loginEmpleado.response.body.token}}
+
+### Empleado: borrar un cliente (403)
+DELETE http://localhost:8080/clientes/1
+Authorization: Bearer {{loginEmpleado.response.body.token}}
+
+### Empleado: crear un producto (403)
+POST http://localhost:8080/productos
+Authorization: Bearer {{loginEmpleado.response.body.token}}
+Content-Type: application/json
+
+{"nombre":"Producto prohibido","precio":1,"stock":1}
+
 ### Listar
 GET http://localhost:8080/clientes
 Authorization: Bearer {{login.response.body.token}}
