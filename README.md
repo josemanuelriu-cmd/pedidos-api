@@ -11,6 +11,7 @@ Es un proyecto personal con el que aprendo Spring Boot viniendo de PHP y Laravel
 - El servidor calcula el total y guarda en cada línea el precio del momento de la compra: si el producto cambia de precio, los pedidos anteriores no se alteran.
 - Al crear un pedido se descuenta el stock. Todo ocurre en una transacción: si falta stock de un solo producto, no se guarda nada.
 - No se pueden borrar clientes con pedidos ni productos ya vendidos.
+- Acceso con usuario y contraseña mediante un token JWT, con dos roles: administrador y empleado.
 - Valida los datos de entrada y responde con el código HTTP que corresponde a cada error.
 
 ## Tecnologías
@@ -22,6 +23,7 @@ Es un proyecto personal con el que aprendo Spring Boot viniendo de PHP y Laravel
 | Base de datos | MariaDB |
 | Migraciones | Flyway |
 | Validación | Jakarta Validation |
+| Seguridad | Spring Security, JWT, BCrypt |
 | Tests | JUnit, Mockito, MockMvc |
 | Construcción | Maven (incluido con el proyecto) |
 
@@ -37,11 +39,13 @@ Necesitas **JDK 21** y **MariaDB**. Está probado con MariaDB 10.11.
    GRANT ALL PRIVILEGES ON pedidos_api.* TO 'pedidos'@'localhost';
    ```
 
-2. Copia `.env.example` como `.env` y pon tu contraseña:
+2. Copia `.env.example` como `.env` y pon tus valores:
 
-   ```properties
-   DB_PASSWORD=tu_contraseña
-   ```
+   | Clave | Qué es |
+   |---|---|
+   | `DB_PASSWORD` | La contraseña del usuario de la base de datos |
+   | `ADMIN_EMAIL` y `ADMIN_PASSWORD` | El administrador que se crea en el primer arranque |
+   | `JWT_SECRET` | La clave que firma los tokens: aleatoria y de 32 caracteres o más |
 
 3. Arranca la aplicación desde la carpeta del proyecto:
 
@@ -53,12 +57,45 @@ Necesitas **JDK 21** y **MariaDB**. Está probado con MariaDB 10.11.
    sh mvnw spring-boot:run
    ```
 
-La API queda en `http://localhost:8080`. Al arrancar, Flyway crea las tablas y añade unos clientes y productos de ejemplo.
+La API queda en `http://localhost:8080`. Al arrancar, Flyway crea las tablas y añade unos clientes y productos de ejemplo. Si todavía no hay usuarios, se crea también el administrador.
+
+## Acceso
+
+Todas las rutas, menos `/login`, piden un token. Se consigue con el email y la contraseña:
+
+```http
+POST /login
+Content-Type: application/json
+
+{ "email": "admin@example.com", "password": "tu_contraseña" }
+```
+
+La respuesta trae el token, que caduca al cabo de una hora:
+
+```json
+{ "token": "eyJhbGciOi..." }
+```
+
+En las demás peticiones se envía en una cabecera:
+
+```http
+GET /clientes
+Authorization: Bearer eyJhbGciOi...
+```
+
+| | Administrador | Empleado |
+|---|---|---|
+| Consultar clientes, productos y pedidos | Sí | Sí |
+| Crear pedidos | Sí | Sí |
+| Crear, modificar y borrar clientes y productos | Sí | No |
+| Crear usuarios | Sí | No |
 
 ## Rutas
 
 | Método | Ruta | Qué hace |
 |---|---|---|
+| `POST` | `/login` | Devuelve un token |
+| `POST` | `/usuarios` | Crea un usuario con rol `ADMIN` o `EMPLEADO` |
 | `GET` | `/clientes` | Lista los clientes |
 | `GET` | `/clientes/{id}` | Muestra un cliente |
 | `POST` | `/clientes` | Crea un cliente |
@@ -73,12 +110,13 @@ La API queda en `http://localhost:8080`. Al arrancar, Flyway crea las tablas y a
 | `GET` | `/pedidos/{id}` | Muestra un pedido |
 | `POST` | `/pedidos` | Crea un pedido |
 
-El archivo [`peticiones.http`](peticiones.http) tiene ejemplos listos para enviar desde VS Code con la extensión REST Client.
+El archivo [`peticiones.http`](peticiones.http) tiene ejemplos listos para enviar desde VS Code con la extensión REST Client. Lee las contraseñas del `.env`; para las peticiones de empleado, añade ahí `EMPLEADO_PASSWORD`.
 
 ### Ejemplo: crear un pedido
 
 ```http
 POST /pedidos
+Authorization: Bearer eyJhbGciOi...
 Content-Type: application/json
 
 {
@@ -110,6 +148,8 @@ Respuesta `201 Created`, resumida:
 | Código | Cuándo |
 |---|---|
 | `400` | Los datos no son válidos |
+| `401` | Falta el token, no es válido o ha caducado, o el email o la contraseña no son correctos |
+| `403` | El usuario no tiene permiso |
 | `404` | El cliente, producto o pedido no existe |
 | `409` | Email o nombre repetido, falta de stock, o borrado de algo que tiene pedidos |
 
@@ -121,7 +161,9 @@ El código se agrupa por tema, no por tipo de clase:
 src/main/java/com/josemanuelriu/pedidos/
 ├── cliente/
 ├── producto/
-└── pedido/
+├── pedido/
+├── usuario/
+└── seguridad/
 ```
 
 En cada carpeta, el controlador atiende la petición, el servicio aplica las reglas de negocio y el repositorio accede a la base de datos. Las migraciones están en `src/main/resources/db/migration`.
@@ -132,16 +174,15 @@ Estos no necesitan base de datos:
 
 ```bash
 # Windows (PowerShell)
-.\mvnw.cmd test "-Dtest=Pedido*Test"
+.\mvnw.cmd test "-Dtest=Pedido*Test,Cliente*Test"
 
 # Linux y macOS
-sh mvnw test "-Dtest=Pedido*Test"
+sh mvnw test "-Dtest=Pedido*Test,Cliente*Test"
 ```
 
-Comprueban el cálculo del total, el control de stock y los códigos de respuesta de las rutas de pedidos. Para ejecutar todos los tests con `mvnw test`, hace falta la base de datos configurada.
+Comprueban el cálculo del total, el control de stock, los códigos de respuesta de las rutas de pedidos y los permisos de cada rol. Para ejecutar todos los tests con `mvnw test`, hace falta la base de datos configurada.
 
 ## Próximos pasos
 
-- [ ] Usuarios, inicio de sesión con JWT y roles
 - [ ] Documentación de la API con OpenAPI (Swagger)
 - [ ] Docker
