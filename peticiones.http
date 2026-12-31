@@ -1,6 +1,9 @@
 ### Listar
 GET http://localhost:8080/clientes
 
+### Listar 2
+GET http://localhost:8080/clientes
+
 ### Crear
 POST http://localhost:8080/clientes
 Content-Type: application/json
