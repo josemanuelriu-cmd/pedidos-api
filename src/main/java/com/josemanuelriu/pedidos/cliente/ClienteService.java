@@ -4,14 +4,17 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
+import com.josemanuelriu.pedidos.pedido.PedidoRepository;
 
 @Service
 public class ClienteService {
 
     private final ClienteRepository clienteRepository;
+    private final PedidoRepository pedidoRepository;
 
-    public ClienteService(ClienteRepository clienteRepository) {
+    public ClienteService(ClienteRepository clienteRepository, PedidoRepository pedidoRepository) {
         this.clienteRepository = clienteRepository;
+        this.pedidoRepository = pedidoRepository;
     }
 
     public List<Cliente> listar() {
@@ -33,6 +36,9 @@ public class ClienteService {
 
     public void borrar(Long id) {
         Cliente cliente = ver(id); // Verifica si el cliente existe antes de borrarlo
+        if (pedidoRepository.existsByClienteId(id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "No se puede borrar el cliente " + cliente.getNombre() + " porque tiene pedidos asociados");
+        }
         clienteRepository.delete(cliente);
     }
 

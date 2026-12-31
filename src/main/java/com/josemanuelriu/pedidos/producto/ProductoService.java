@@ -4,14 +4,17 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.server.ResponseStatusException;
+import com.josemanuelriu.pedidos.pedido.LineaPedidoRepository;
 
 @Service
 public class ProductoService {
 
     private final ProductoRepository productoRepository;
+    private final LineaPedidoRepository lineaPedidoRepository;
 
-    public ProductoService(ProductoRepository productoRepository) {
+    public ProductoService(ProductoRepository productoRepository, LineaPedidoRepository lineaPedidoRepository) {
         this.productoRepository = productoRepository;
+        this.lineaPedidoRepository = lineaPedidoRepository;
     }
 
     public List<Producto> listar() {
@@ -33,6 +36,9 @@ public class ProductoService {
 
     public void borrar(Long id) {
         Producto producto = ver(id); // Verifica si el producto existe antes de borrarlo
+        if (lineaPedidoRepository.existsByProductoId(id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "No se puede borrar el producto " + producto.getNombre() + " porque tiene pedidos asociados");
+        }
         productoRepository.delete(producto);
     }
 

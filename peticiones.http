@@ -72,3 +72,15 @@ POST http://localhost:8080/pedidos
 Content-Type: application/json
 
 {"clienteId":1,"lineas":[{"productoId":1,"cantidad":0}]}
+
+### ------------------
+
+### borrar clientes
+
+DELETE http://localhost:8080/clientes/1
+Content-Type: application/json
+
+### borrar productos
+
+DELETE http://localhost:8080/productos/1
+Content-Type: application/json
