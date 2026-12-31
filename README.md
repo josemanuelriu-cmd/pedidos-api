@@ -37,7 +37,7 @@ Necesitas **JDK 21** y **MariaDB**. Está probado con MariaDB 10.11.
    GRANT ALL PRIVILEGES ON pedidos_api.* TO 'pedidos'@'localhost';
    ```
 
-2. Crea un archivo `.env` junto al `pom.xml`:
+2. Copia `.env.example` como `.env` y pon tu contraseña:
 
    ```properties
    DB_PASSWORD=tu_contraseña
